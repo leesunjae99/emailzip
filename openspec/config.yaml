@@ -1,0 +1,36 @@
+schema: spec-driven
+
+context: |
+  Product: "emailzip" (working name) - a free iPhone app that exports photos/videos
+  from the Apple Photos library into PC-friendly files (JPG/PNG, MP4) packed into zip
+  archives, reliably, even when originals live in iCloud.
+  Distribution: Phase 1 = personal use, installed via Xcode with a free Apple ID
+  (Personal Team; 7-day expiry, limited capabilities). Phase 2 = free App Store release
+  (requires paid Developer Program), planned for later. Phase 1 code must already
+  respect Phase 2 constraints so no rework is needed.
+  Audience: developer first, then general public. Free, no ads, no
+  in-app purchases, no accounts, no analytics/tracking.
+  Primary destination: a Windows PC (no AirDrop, no iCloud Photos client assumed).
+  Tech stack: native iOS, Swift 6, SwiftUI, PhotoKit (PHAsset, PHAssetResourceManager),
+  AVFoundation (AVAssetExportSession), ImageIO (CGImageSource/CGImageDestination),
+  BackgroundTasks (BGContinuedProcessingTask on iOS 26+), Network.framework (NWListener)
+  for the local transfer server, Bonjour for discovery.
+  Minimum iOS: 17. No backend server; everything runs on-device.
+  Privacy: photos never leave the device except to the user-chosen destination.
+  Must satisfy App Store Review Guidelines: privacy manifest (PrivacyInfo.xcprivacy),
+  accurate privacy nutrition label ("Data Not Collected"), privacy policy URL,
+  clear permission purpose strings, no private APIs, no third-party codecs requiring
+  licenses (use system encoders only).
+  Testing: XCTest / Swift Testing for logic; manual device testing for iCloud and
+  background behavior (simulator cannot reproduce them).
+
+rules:
+  proposal:
+    - Include a Non-goals section
+  specs:
+    - Use SHALL/MUST wording for requirements with at least one scenario each
+  tasks:
+    - Order tasks so risky spikes (background execution, iCloud download) come first
+    - Keep tasks to roughly 2 hours of work each
+    - Separate Phase 1 (personal, free Personal Team) tasks from Phase 2 (App Store release) tasks
+    - Phase 2 section covers privacy manifest, metadata, TestFlight, review notes

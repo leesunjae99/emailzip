@@ -1,0 +1,57 @@
+name: EmailZip
+options:
+  bundleIdPrefix: com.sunjaelee
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    # Personal Team ID (free Apple ID). Replace with the paid team ID in Phase 2.
+    DEVELOPMENT_TEAM: WM7L92HB8G
+    CODE_SIGN_STYLE: Automatic
+
+packages:
+  ExportCore:
+    path: Packages/ExportCore
+
+targets:
+  EmailZip:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+    dependencies:
+      - package: ExportCore
+    settings:
+      base:
+        # Placeholder bundle id; a Personal Team needs one unique to you. May change for Phase 2.
+        PRODUCT_BUNDLE_IDENTIFIER: com.sunjaelee.emailzip
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_CFBundleDisplayName: EmailZip
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: "EmailZip reads your photos and videos only to export them to the destination you choose. It never uploads them anywhere. Originals stored in iCloud may be downloaded to this iPhone first."
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: "EmailZip shows a temporary download page on your Wi-Fi so you can fetch your exported files from a computer."
+    info:
+      path: App/Info.plist
+      properties:
+        NSBonjourServices:
+          - _http._tcp
+        # Wildcard id for BGContinuedProcessingTask (prefix must be the bundle id).
+        BGTaskSchedulerPermittedIdentifiers:
+          - com.sunjaelee.emailzip.continued.*
+
+schemes:
+  EmailZip:
+    build:
+      targets:
+        EmailZip: all
+    run:
+      config: Debug
+    test:
+      config: Debug

@@ -1,0 +1,8 @@
+.build/
+.swiftpm/
+*.xcodeproj/xcuserdata/
+xcuserdata/
+.DS_Store
+
+# XcodeGen output is reproducible from project.yml
+*.xcodeproj/
